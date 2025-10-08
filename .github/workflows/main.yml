@@ -1,0 +1,23 @@
+name: RDP
+on:
+  workflow_dispatch:
+jobs:
+  secure-rdp:
+    # Change to self-hosted runner which you register on your own VM (with stable IP)
+    runs-on: [self-hosted, windows]
+    timeout-minutes: 3600
+    steps:
+      - name: Configure Core RDP Settings
+        run: |
+          # (same PowerShell steps as before)
+          ...
+      - name: Create RDP User with Secure Password
+        run: |
+          ...
+      - name: Install Tailscale
+        run: |
+          ...
+      - name: Establish Tailscale Connection (optional)
+        run: |
+          # If you want to route traffic through your own Exit Node, set --exit-node=<NODE-ID>
+          & "$env:ProgramFiles\Tailscale\tailscale.exe" up --authkey=${{ secrets.TAILSCALE_AUTH_KEY }} --hostname=vm-$(hostname) --accept-routes
